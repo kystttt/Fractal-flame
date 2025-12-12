@@ -8,5 +8,5 @@ import academy.core.VariationType;
 public record CliFunctionSpec(
     VariationType type,
     double probability,
-    double[] affine // длина 6: a,b,c,d,e,f
+    double[] affine
 ) { }

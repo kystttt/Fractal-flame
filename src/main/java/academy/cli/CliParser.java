@@ -23,7 +23,6 @@ public final class CliParser {
             String arg = args[i];
             CliOption opt = CliOption.fromArg(arg);
             if (opt == null) {
-                // здесь можно делать лог/варнинг или игнорировать
                 continue;
             }
 

@@ -1,63 +1,53 @@
 package academy;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import java.io.File;
+import academy.core.Flame.FlameRenderer;
+import academy.dto.AppConfig;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.nio.file.Path;
+import javax.imageio.ImageIO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import picocli.CommandLine;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
-import picocli.CommandLine.Parameters;
 
-@Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
-public class Application implements Runnable {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
-    private static final ObjectReader YAML_READER =
-            new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
+public class Application {
 
-    @Option(
-            names = {"-s", "--font-size"},
-            description = "Font size",
-            defaultValue = "12")
-    int fontSize;
-
-    @Parameters(
-            paramLabel = "<word>",
-            defaultValue = "Hello, picocli",
-            description = "Words to be translated into ASCII art.")
-    private String[] words;
-
-    @Option(
-            names = {"-c", "--config"},
-            description = "Path to JSON config file")
-    private File configPath;
+    private static final Logger log = LoggerFactory.getLogger(Application.class);
 
     public static void main(String[] args) {
-        int exitCode = new CommandLine(new Application()).execute(args);
-        System.exit(exitCode);
-    }
+        long appStart = System.nanoTime();
+        log.info("Application started");
 
-    @Override
-    public void run() {
-        var config = loadConfig();
-        LOGGER.atInfo().addKeyValue("config", config).log("Config content");
-
-        // ... logic
-    }
-
-    private AppConfig loadConfig() {
-        // fill with cli options
-        if (configPath == null) return new AppConfig(fontSize, words);
-
-        // use config file if provided
         try {
-            return YAML_READER.readValue(configPath, AppConfig.class);
+            AppConfigFactory factory = new AppConfigFactory();
+            AppConfig cfg = factory.create(args);
+
+            log.info("Configuration built. Source: {}, outputPath: {}", cfg.source(), cfg.outputPath());
+
+            FlameRenderer renderer = new FlameRenderer(cfg.rendererConfig(), cfg.functions());
+
+            BufferedImage img;
+            int threads = cfg.rendererConfig().threads();
+            if (threads <= 1) {
+                log.info("Rendering in SINGLE-thread mode (threads = {})", threads);
+                img = renderer.renderSingle();
+            } else {
+                log.info("Rendering in MULTI-thread mode (threads = {})", threads);
+                img = renderer.renderMulti();
+            }
+
+            Path outPath = Path.of(cfg.outputPath());
+            ImageIO.write(img, "png", outPath.toFile());
+            log.info("Image successfully written to {}", cfg.outputPath());
+        } catch (IllegalArgumentException e) {
+            log.error("Ошибка в параметрах", e);
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            log.error("Ошибка ввода-вывода (конфиг или запись результата)", e);
+        } catch (Exception e) {
+            log.error("Необработанная ошибка", e);
+        } finally {
+            long appEnd = System.nanoTime();
+            long appMs = (appEnd - appStart) / 1_000_000L;
+            log.info("Application finished. Total time: {} ms (~{} s)", appMs, appMs / 1000.0);
         }
     }
 }

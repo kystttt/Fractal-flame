@@ -35,7 +35,7 @@ public record Vec2(
      * @return возвращает вектор, который является результатом сложения двух других
      */
     public Vec2 add(Vec2 vec) {
-        return new Vec2(this.x + x, this.y + y);
+        return new Vec2(this.x + vec.x(), this.y + vec.y());
     }
 
     /**

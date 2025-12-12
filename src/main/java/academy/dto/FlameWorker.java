@@ -1,6 +1,8 @@
 package academy.dto;
 
 import academy.core.Histogram;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Random;
@@ -16,6 +18,7 @@ import java.util.concurrent.Callable;
  */
 public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, long iterations,
                           long seed) implements Callable<Histogram> {
+    private static final Logger log = LoggerFactory.getLogger(FlameWorker.class);
 
     /**
      * Запускает цикл итераций и возвращает заполненную гистограмму
@@ -32,7 +35,10 @@ public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, lon
         ColorD col = new ColorD(0.0, 0.0, 0.0);
 
         long warmup = Math.min(100L, iterations / 10);
-
+        long progressStep = iterations / 10;
+        if (progressStep == 0) {
+            progressStep = iterations;
+        }
         for (long i = 0; i < iterations; i++) {
             FlameFunction f = pickFunction(functions, cumulative, rng.nextDouble());
             p = f.apply(p);
@@ -43,8 +49,13 @@ public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, lon
                 int py = worldToPixelY(p.y());
                 hist.addSample(px, py, col);
             }
+            if (i > 0 && i % progressStep == 0) {
+                int percent = (int) ((i * 100) / iterations);
+                log.info("Worker {} progress: {}% ({} / {})",
+                    Thread.currentThread().getName(), percent, i, iterations);
+            }
         }
-
+        log.debug("Worker finished: iterations={}, seed={}", iterations, seed);
         return hist;
     }
 

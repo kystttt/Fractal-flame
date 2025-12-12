@@ -3,10 +3,10 @@
         "width": 1920,
         "height": 1080
     },
-    "iteration_count": 2500,
+    "iteration_count": 100000000,
     "output_path": "result.png",
-    "threads": 4,
-    "seed": 2.1324512,
+    "threads": 8,
+    "seed": 6,
     "functions": [
         {
             "name": "swirl",

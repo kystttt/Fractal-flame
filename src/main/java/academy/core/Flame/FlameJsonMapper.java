@@ -29,7 +29,8 @@ public class FlameJsonMapper {
     public RendererConfig toRendererConfig(FlameJsonConfig jsonCfg) {
         Size size = jsonCfg.size();
         long seed = Math.round(jsonCfg.seed());
-        boolean gammaCorrection = jsonCfg.gamma_correction() != null ? jsonCfg.gamma_correction() : true;
+        Boolean gc = jsonCfg.gamma_correction();
+        boolean gammaCorrection = gc == null || gc;
         double gamma = jsonCfg.gamma() != null ? jsonCfg.gamma() : 2.2;
 
         int symmetry = jsonCfg.symmetry_level() != null ? jsonCfg.symmetry_level() : 1;

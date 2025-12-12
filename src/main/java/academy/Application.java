@@ -5,7 +5,6 @@ import academy.dto.AppConfig;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.Arrays;
 import javax.imageio.ImageIO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,7 +15,7 @@ public class Application {
 
     public static void main(String[] args) {
         long appStart = System.nanoTime();
-        log.info("Application started with args: {}", Arrays.toString(args));
+        log.info("Application started");
 
         try {
             AppConfigFactory factory = new AppConfigFactory();
@@ -40,7 +39,7 @@ public class Application {
             ImageIO.write(img, "png", outPath.toFile());
             log.info("Image successfully written to {}", cfg.outputPath());
         } catch (IllegalArgumentException e) {
-            log.error("Ошибка в параметрах: {}", e.getMessage(), e);
+            log.error("Ошибка в параметрах", e);
         } catch (IOException e) {
             log.error("Ошибка ввода-вывода (конфиг или запись результата)", e);
         } catch (Exception e) {

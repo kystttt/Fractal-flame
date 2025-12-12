@@ -3,7 +3,6 @@ package academy.core.Flame;
 import academy.core.*;
 import academy.core.HistogramToImageConverter;
 import academy.dto.FlameFunction;
-import academy.dto.FlameWorker;
 import academy.dto.RendererConfig;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;

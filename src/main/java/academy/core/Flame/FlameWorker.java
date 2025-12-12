@@ -1,6 +1,10 @@
-package academy.dto;
+package academy.core.Flame;
 
 import academy.core.Histogram;
+import academy.dto.ColorD;
+import academy.dto.FlameFunction;
+import academy.dto.RendererConfig;
+import academy.dto.Vec2;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.Callable;
@@ -75,7 +79,7 @@ public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, lon
             }
 
             if (i > 0 && i % progressStep == 0) {
-                int percent = (int) ((i * 100) / iterations);
+                int percent = (int) (i * 100 / iterations);
                 log.info(
                         "Worker {} progress: {}% ({} / {})",
                         Thread.currentThread().getName(), percent, i, iterations);

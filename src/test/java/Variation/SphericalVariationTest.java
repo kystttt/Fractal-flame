@@ -1,9 +1,10 @@
 package Variation;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import academy.core.Variation.SphericalVariation;
 import academy.dto.Vec2;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class SphericalVariationTest {
 

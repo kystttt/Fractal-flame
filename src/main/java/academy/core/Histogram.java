@@ -2,9 +2,7 @@ package academy.core;
 
 import academy.dto.ColorD;
 
-/**
- * Гистограмма для накопления результата рендера фрактального пламени
- */
+/** Гистограмма для накопления результата рендера фрактального пламени */
 public class Histogram {
     private final int width;
     private final int height;
@@ -23,12 +21,29 @@ public class Histogram {
         this.b = new double[width][height];
     }
 
-    public int getWidth() { return width; }
-    public int getHeight() { return height; }
-    public double[][] getHits() { return hits; }
-    public double[][] getR() { return r; }
-    public double[][] getG() { return g; }
-    public double[][] getB() { return b; }
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public double[][] getHits() {
+        return hits;
+    }
+
+    public double[][] getR() {
+        return r;
+    }
+
+    public double[][] getG() {
+        return g;
+    }
+
+    public double[][] getB() {
+        return b;
+    }
 
     public void addSample(int x, int y, ColorD color) {
         if (x < 0 || x >= width || y < 0 || y >= height) return;
@@ -42,6 +57,7 @@ public class Histogram {
 
     /**
      * Сливает другую гистограмму того же размера в текущую
+     *
      * @param other другая гистограмма
      */
     public void merge(Histogram other) {

@@ -1,11 +1,9 @@
 package academy.core.Variation;
 
-import academy.dto.Vec2;
 import academy.core.VariationType;
+import academy.dto.Vec2;
 
-/**
- * Вариация закрутка
- */
+/** Вариация закрутка */
 public class SwirlVariation implements Variation {
 
     @Override

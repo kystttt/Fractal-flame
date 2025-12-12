@@ -3,20 +3,20 @@ package academy.cli;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Перечень поддерживаемых опций
- */
+/** Перечень поддерживаемых опций */
 public enum CliOption {
     WIDTH("-w", "--width"),
     HEIGHT("-h", "--height"),
-    ITERATIONS("-i", "--iteration-count"),
-    SEED(null, "--seed"),
+    ITERATIONS("-i", "--iterations"),
+    SEED("--seed", "--seed"),
     THREADS("-t", "--threads"),
-    OUTPUT("-o", "--output-path"),
+    OUTPUT("-o", "--output"),
     FUNCTIONS("-f", "--functions"),
-    AFFINE("-ap", "--affine-params"),
-    CONFIG(null, "--config"),
-    GAMMA("-g", "--gamma");
+    AFFINE("-a", "--affine"),
+    CONFIG("--config", "--config"),
+    GAMMA("--gamma", "--gamma"),
+    GAMMA_CORRECTION("-g", "--gamma-correction"),
+    SYMMETRY("-s", "--symmetry-level");
 
     private final String shortName;
     private final String longName;
@@ -35,9 +35,7 @@ public enum CliOption {
         }
     }
 
-    /**
-     * Возвращает enum по строковому флагу
-     */
+    /** Возвращает enum по строковому флагу */
     public static CliOption fromArg(String arg) {
         return BY_NAME.get(arg);
     }

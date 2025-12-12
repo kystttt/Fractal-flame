@@ -2,13 +2,13 @@ package academy;
 
 import academy.core.Flame.FlameRenderer;
 import academy.dto.AppConfig;
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Arrays;
+import javax.imageio.ImageIO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.util.Arrays;
 
 public class Application {
 
@@ -22,13 +22,9 @@ public class Application {
             AppConfigFactory factory = new AppConfigFactory();
             AppConfig cfg = factory.create(args);
 
-            log.info("Configuration built. Source: {}, outputPath: {}",
-                cfg.source(), cfg.outputPath());
+            log.info("Configuration built. Source: {}, outputPath: {}", cfg.source(), cfg.outputPath());
 
-            FlameRenderer renderer = new FlameRenderer(
-                cfg.rendererConfig(),
-                cfg.functions()
-            );
+            FlameRenderer renderer = new FlameRenderer(cfg.rendererConfig(), cfg.functions());
 
             BufferedImage img;
             int threads = cfg.rendererConfig().threads();
@@ -40,7 +36,8 @@ public class Application {
                 img = renderer.renderMulti();
             }
 
-            ImageIO.write(img, "png", new File(cfg.outputPath()));
+            Path outPath = Path.of(cfg.outputPath());
+            ImageIO.write(img, "png", outPath.toFile());
             log.info("Image successfully written to {}", cfg.outputPath());
         } catch (IllegalArgumentException e) {
             log.error("Ошибка в параметрах: {}", e.getMessage(), e);

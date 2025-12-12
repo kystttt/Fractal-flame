@@ -1,11 +1,9 @@
 package academy.core.Variation;
 
-import academy.dto.Vec2;
 import academy.core.VariationType;
+import academy.dto.Vec2;
 
-/**
- * Линейная вариация
- */
+/** Линейная вариация */
 public class LinearVariation implements Variation {
 
     @Override

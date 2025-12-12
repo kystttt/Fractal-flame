@@ -2,6 +2,7 @@ package academy.dto;
 
 /**
  * Конфигурация рендера фрактального пламени
+ *
  * @param width ширина изображения, которое будет в результате
  * @param height высота изображения, которое будет в результате
  * @param iterations количество итераций
@@ -13,6 +14,16 @@ package academy.dto;
  * @param minY нижняя граница окна
  * @param maxY верхняя граница окна
  */
-public record RendererConfig(int width, int height, long iterations, long seed, int threads, double gamma, double minX,
-                             double maxX, double minY, double maxY) {
-}
+public record RendererConfig(
+        int width,
+        int height,
+        long iterations,
+        long seed,
+        int threads,
+        double gamma,
+        boolean gammaCorrection,
+        int symmetryLevel,
+        double minX,
+        double maxX,
+        double minY,
+        double maxY) {}

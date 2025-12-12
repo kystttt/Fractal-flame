@@ -1,9 +1,10 @@
 package Variation;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import academy.core.Variation.HorseshoeVariation;
 import academy.dto.Vec2;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class HorseshoeVariationTest {
 
@@ -16,7 +17,7 @@ class HorseshoeVariationTest {
         double w = 1.2;
         Vec2 res = v.apply(x, y, w);
         double r = Math.sqrt(x * x + y * y);
-        if (r < 1e-12){
+        if (r < 1e-12) {
             r = 1e-12;
         }
         double expectedX = w * ((x - y) / r);

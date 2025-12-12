@@ -7,13 +7,12 @@ import academy.core.Variation.SphericalVariation;
 import academy.core.Variation.SwirlVariation;
 import academy.core.Variation.Variation;
 
-/**
- * Фабрика для вариации фрактального пламени
- */
+/** Фабрика для вариации фрактального пламени */
 public class VariationFactory {
 
     /**
      * Создает вариацию по указанному типу
+     *
      * @param type тип вариации
      * @return возвращает созданный экземпляр
      */

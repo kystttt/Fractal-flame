@@ -5,12 +5,10 @@ import academy.dto.CliFunctionSpec;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Парсит строковые параметры CLI в список спецификаций функций
- */
+/** Парсит строковые параметры CLI в список спецификаций функций */
 public final class CliFunctionSpecsParser {
 
-    private CliFunctionSpecsParser() { }
+    private CliFunctionSpecsParser() {}
 
     public static List<CliFunctionSpec> parse(String functionsSpec, String affineSpec) {
         if (functionsSpec == null || functionsSpec.isBlank()) {
@@ -35,11 +33,7 @@ public final class CliFunctionSpecsParser {
 
         List<CliFunctionSpec> specs = new ArrayList<>();
         for (int i = 0; i < types.size(); i++) {
-            specs.add(new CliFunctionSpec(
-                types.get(i),
-                weights.get(i),
-                affines.get(i)
-            ));
+            specs.add(new CliFunctionSpec(types.get(i), weights.get(i), affines.get(i)));
         }
         return specs;
     }
@@ -62,7 +56,7 @@ public final class CliFunctionSpecsParser {
         }
 
         while (result.size() < count) {
-            result.add(new double[]{0.6, 0.0, 0.0, 0.0, 0.6, 0.0});
+            result.add(new double[] {0.6, 0.0, 0.0, 0.0, 0.6, 0.0});
         }
 
         return result;

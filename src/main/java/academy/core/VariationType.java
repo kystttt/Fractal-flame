@@ -1,8 +1,6 @@
 package academy.core;
 
-/**
- * Енамчик, который хранит
- */
+/** Енамчик, который хранит */
 public enum VariationType {
     LINEAR,
     SINUSOIDAL,

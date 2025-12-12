@@ -1,15 +1,16 @@
 package core;
 
-import academy.dto.input.FlameJsonConfig;
-import academy.utils.JsonConfigLoader;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import academy.dto.input.FlameJsonConfig;
+import academy.utils.JsonConfigLoader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class JsonConfigLoaderTest {
 
@@ -18,7 +19,8 @@ class JsonConfigLoaderTest {
 
     @Test
     void load_shouldReadValidConfig() throws IOException {
-        String json = """
+        String json =
+                """
             {
               "size": { "width": 200, "height": 150 },
               "iteration_count": 1000,
@@ -54,10 +56,8 @@ class JsonConfigLoaderTest {
     void load_shouldThrowOnInvalidPath() {
         Path nonExisting = tempDir.resolve("no-such-file.json");
 
-        IllegalArgumentException ex = assertThrows(
-            IllegalArgumentException.class,
-            () -> JsonConfigLoader.load(nonExisting)
-        );
+        IllegalArgumentException ex =
+                assertThrows(IllegalArgumentException.class, () -> JsonConfigLoader.load(nonExisting));
 
         assertTrue(ex.getMessage().contains("Invalid config path"));
     }

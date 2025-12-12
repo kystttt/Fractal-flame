@@ -1,11 +1,9 @@
 package academy.core.Variation;
 
-import academy.dto.Vec2;
 import academy.core.VariationType;
+import academy.dto.Vec2;
 
-/**
- * Синусоидная вариация
- */
+/** Синусоидная вариация */
 public class SinusoidalVariation implements Variation {
 
     @Override
@@ -15,9 +13,6 @@ public class SinusoidalVariation implements Variation {
 
     @Override
     public Vec2 apply(double x, double y, double weight) {
-        return new Vec2(
-            weight * Math.sin(x),
-            weight * Math.sin(y)
-        );
+        return new Vec2(weight * Math.sin(x), weight * Math.sin(y));
     }
 }

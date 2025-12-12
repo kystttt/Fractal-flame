@@ -10,11 +10,4 @@ package academy.dto.input;
  * @param e коэффициент аффинного преобразования
  * @param f сдвиг по Y
  */
-public record AffineParamsJsonConfig(
-    double a,
-    double b,
-    double c,
-    double d,
-    double e,
-    double f
-) { }
+public record AffineParamsJsonConfig(double a, double b, double c, double d, double e, double f) {}

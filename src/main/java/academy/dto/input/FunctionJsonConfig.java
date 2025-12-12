@@ -6,4 +6,4 @@ package academy.dto.input;
  * @param name имя вариации
  * @param weight вес
  */
-public record FunctionJsonConfig(String name, double weight) { }
+public record FunctionJsonConfig(String name, double weight) {}

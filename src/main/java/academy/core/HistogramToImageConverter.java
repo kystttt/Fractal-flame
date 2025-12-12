@@ -2,14 +2,14 @@ package academy.core;
 
 import java.awt.image.BufferedImage;
 
-/**
- * Преобразует гистограмму фрактального пламени в изображение
- */
+/** Преобразует гистограмму фрактального пламени в изображение */
 public class HistogramToImageConverter {
     private final double gamma;
+    private final boolean gammaCorrection;
 
-    public HistogramToImageConverter(double gamma) {
+    public HistogramToImageConverter(double gamma, boolean gammaCorrection) {
         this.gamma = gamma;
+        this.gammaCorrection = gammaCorrection;
     }
 
     public BufferedImage convert(Histogram hist) {
@@ -43,7 +43,8 @@ public class HistogramToImageConverter {
 
                 double alpha = Math.log(hxy) * invLogMax;
                 if (alpha < 0) alpha = 0;
-                double k = Math.pow(alpha, invGamma);
+                if (alpha > 1) alpha = 1;
+                double k = gammaCorrection ? Math.pow(alpha, invGamma) : alpha;
 
                 double rr = r[x][y] * k;
                 double gg = g[x][y] * k;

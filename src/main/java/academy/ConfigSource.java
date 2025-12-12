@@ -1,8 +1,6 @@
 package academy;
 
-/**
- * Вариынты запуска
- */
+/** Вариынты запуска */
 public enum ConfigSource {
     DEFAULTS,
     JSON,

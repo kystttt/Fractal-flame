@@ -1,27 +1,28 @@
 package academy.dto;
 
 import academy.core.Histogram;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.Callable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
- * Рабочий поток рендеринга фрактала пламени, выполняет заданное число итараций и
- * накапливает результат в локальной гистограмме
+ * Рабочий поток рендеринга фрактала пламени, выполняет заданное число итараций и накапливает результат в локальной
+ * гистограмме
+ *
  * @param cfg параметры рендера
  * @param functions список функций пламени, из которых случайно выбирается
  * @param iterations количество итераций, выполняемых этим воркером
  * @param seed зерно генератора случайных чисел
  */
-public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, long iterations,
-                          long seed) implements Callable<Histogram> {
+public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, long iterations, long seed)
+        implements Callable<Histogram> {
     private static final Logger log = LoggerFactory.getLogger(FlameWorker.class);
 
     /**
      * Запускает цикл итераций и возвращает заполненную гистограмму
+     *
      * @return локальная гистограмма, содержащая накопленные выборки
      */
     @Override
@@ -39,31 +40,57 @@ public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, lon
         if (progressStep == 0) {
             progressStep = iterations;
         }
+
+        int symmetry = Math.max(1, cfg.symmetryLevel());
+        double angleStep = 2.0 * Math.PI / symmetry;
+        log.info(
+                "Worker {} started: iterations={}, seed={}, symmetry={}",
+                Thread.currentThread().getName(),
+                iterations,
+                seed,
+                symmetry);
+
         for (long i = 0; i < iterations; i++) {
             FlameFunction f = pickFunction(functions, cumulative, rng.nextDouble());
             p = f.apply(p);
             col = ColorD.mix(col, f.color());
 
             if (i >= warmup) {
-                int px = worldToPixelX(p.x());
-                int py = worldToPixelY(p.y());
-                hist.addSample(px, py, col);
+                if (symmetry == 1) {
+                    int px = worldToPixelX(p.x());
+                    int py = worldToPixelY(p.y());
+                    hist.addSample(px, py, col);
+                } else {
+                    for (int k = 0; k < symmetry; k++) {
+                        double angle = k * angleStep;
+                        double cosA = Math.cos(angle);
+                        double sinA = Math.sin(angle);
+                        double rx = p.x() * cosA - p.y() * sinA;
+                        double ry = p.x() * sinA + p.y() * cosA;
+                        int px = worldToPixelX(rx);
+                        int py = worldToPixelY(ry);
+                        hist.addSample(px, py, col);
+                    }
+                }
             }
+
             if (i > 0 && i % progressStep == 0) {
                 int percent = (int) ((i * 100) / iterations);
-                log.info("Worker {} progress: {}% ({} / {})",
-                    Thread.currentThread().getName(), percent, i, iterations);
+                log.info(
+                        "Worker {} progress: {}% ({} / {})",
+                        Thread.currentThread().getName(), percent, i, iterations);
             }
         }
+
         log.debug("Worker finished: iterations={}, seed={}", iterations, seed);
         return hist;
     }
 
     /**
      * Строит массив накопленных весов для списка функций
+     *
      * @param funcs список функций пламени
-     * @return массив таких же размеров, где каждый элемент - сумма весов
-     * от начала списка до текущего индекса
+     * @return массив таких же размеров, где каждый элемент - сумма весов от начала списка до текущего индекса
      */
     private double[] buildCumulative(List<FlameFunction> funcs) {
         double[] cum = new double[funcs.size()];
@@ -78,9 +105,7 @@ public record FlameWorker(RendererConfig cfg, List<FlameFunction> functions, lon
         return cum;
     }
 
-    private FlameFunction pickFunction(List<FlameFunction> funcs,
-                                       double[] cumulative,
-                                       double r) {
+    private FlameFunction pickFunction(List<FlameFunction> funcs, double[] cumulative, double r) {
         double total = cumulative[cumulative.length - 1];
         double x = r * total;
         int lo = 0, hi = cumulative.length - 1;

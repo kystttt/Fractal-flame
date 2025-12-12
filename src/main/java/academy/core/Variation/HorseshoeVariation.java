@@ -1,11 +1,9 @@
 package academy.core.Variation;
 
-import academy.dto.Vec2;
 import academy.core.VariationType;
+import academy.dto.Vec2;
 
-/**
- * Вариация подкова
- */
+/** Вариация подкова */
 public class HorseshoeVariation implements Variation {
 
     @Override

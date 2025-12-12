@@ -1,11 +1,10 @@
 package Variation;
 
+import static org.junit.jupiter.api.Assertions.*;
 
 import academy.core.Variation.SwirlVariation;
 import academy.dto.Vec2;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class SwirlVariationTest {
 
@@ -26,4 +25,3 @@ class SwirlVariationTest {
         assertEquals(expectedY, res.y(), 1e-9);
     }
 }
-

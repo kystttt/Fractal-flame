@@ -56,7 +56,8 @@
 ```shell
 java -jar target/project-1.0.jar --seed 32 -i 5000 -f swirl:1.0,horseshoe:0.8 -t 2
 ```
-![image](/uploads/7d775978dd8d665a40cb456ff235b448/image.png)
+<img width="1280" height="565" alt="image" src="https://github.com/user-attachments/assets/1da9563a-c3e4-4e5c-b912-939a2eb25091" />
+
 
 
 Так же входные параметры можно представить в виде JSON файла `config.json`:
@@ -99,19 +100,24 @@ java -jar target/project-1.0.jar --config config/config.json
 
 ```
 #### Используем 1 поток
-![image](/uploads/a23dd60ff27fcd53868da9d7285f5662/image.png)
+<img width="1280" height="460" alt="image" src="https://github.com/user-attachments/assets/0ed01a82-bf17-4772-8972-a0edf257039a" />
+
 
 #### Используем 2 потокa
-![image](/uploads/001a90dc10c1a9feb0e5f0d78f84c155/image.png)
+<img width="1280" height="623" alt="image" src="https://github.com/user-attachments/assets/99454e80-8b18-4e80-9048-463b94b55caa" />
+
 
 #### Используем 4 потокa
-![image](/uploads/2f5958bf66cca34de1b5f475de2b6583/image.png)
+<img width="1280" height="64" alt="image" src="https://github.com/user-attachments/assets/4303713e-c9f7-4143-ab81-057895950976" />
+
 
 #### Используем 6 потоков
-![image](/uploads/a0ab51149bfe6b67bbedeb25337aa1eb/image.png)
+<img width="1280" height="72" alt="image" src="https://github.com/user-attachments/assets/b2adc3f2-7f7b-4c2c-b7e3-6fa7b763cefc" />
+
 
 #### Используем 8 потоков
-![image](/uploads/8290f448da1116f925403aed5adaa1ab/image.png)
+<img width="1280" height="73" alt="image" src="https://github.com/user-attachments/assets/969fa5f4-8993-459c-a108-e55c953dca35" />
+
 
 
 
@@ -119,37 +125,18 @@ java -jar target/project-1.0.jar --config config/config.json
 ```shell
 java -jar target/project-1.0.jar
 ```
-![image](/uploads/ce99c17887f082bff1c2726c45140529/image.png)
+<img width="1280" height="421" alt="image" src="https://github.com/user-attachments/assets/6e157995-f681-4039-aa1c-56f964bebe12" />
+
 
 
 
 ### Покрытие тестами > 80%:
-![image](/uploads/be44f338413b04e85f2c75cfeaf38751/image.png)
+<img width="833" height="451" alt="image" src="https://github.com/user-attachments/assets/3649666f-40fd-4186-99dc-902c363e6d25" />
+
 
 
 
 ### Результаты работы программы:
-![image](/uploads/f17c18e2b46d735673c8cf0fde748b7b/image.png)
-![image](/uploads/6bd7a280b9c8d9d224d218e141316637/image.png)
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/66c5bb2f-5f53-4caf-a972-bd2983dc4776" />
 
-
-
-### Критерии оценки
-
-За задание можно получить 120 баллов, а также бонусные баллы:
-[+] +10 бонусных баллов, если реализуете 5 и более трансформаций;
-[+] +10 бонусных баллов, если реализуете поддержку логарифмической гамма-коррекции (описано в [статье](https://flam3.com/flame_draves.pdf)):
-    [+] Добавлено поле `gamma_correction` в JSON-конфиг, добавлен параметр `-g`/`--gamma-correction` для CLI:
-        [+] Булевое значение, которое включает или выключает гамма-коррекцию;
-        [+] В случае включения коррекции, яркость пикселей преобразуется по следующей формуле:
-            [+] `color = pow(color, 1.0 / gamma)`, где `gamma` - либо равна `2.2` (значение по умолчанию), либо берется из конфигурации;
-    [+] Добавлено поле `gamma` в JSON-конфиг, добавлен параметр `--gamma` для CLI:
-        [+] Число с плавающей точкой, определяет значение гаммы для коррекции яркости итогового изображения;
-    [+] При наличии параметра в конфигурации, соответствующая логика должна применяться на процесс рендера;
-[+] +10 бонусных баллов, если вы добавите поддержку симметрии в генерации пламени (описано в [статье](https://flam3.com/flame_draves.pdf)):
-    [+] Добавлено поле `symmetry_level` в JSON-конфиг, добавлен параметр `-s`/`--symmetry-level` для CLI:
-        [+] Целое число (N >= 1), которое задает количество поворотов вокруг центра;
-        [+] Каждая точка дублируется N раз с поворотом на 360/N градусов;
-    [+] При наличии параметра в конфигурации, соответствующая логика должна применяться на процесс рендера;
-[+] +10 бонусных баллов, если вы поделитесь вашим результатом в чате группы и вам поставят лайк;
-![image](/uploads/70082d736be94db601731d58333ed5bc/image.png)
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/bc6d48e8-26ba-417a-8b20-e36877892469" />
